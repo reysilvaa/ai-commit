@@ -85,7 +85,7 @@ async function requestCommit(baseUrl, apiKey, model, systemPrompt, changes, extr
       }),
     });
     if (!res.ok) { const e = new Error(`HTTP ${res.status}: ${res.text.slice(0, 200)}`); e.status = res.status; throw e; }
-    const message = sanitize(JSON.parse(res.text)?.choices?.[0]?.message?.content, extraPatterns);
+    const message = await sanitize(JSON.parse(res.text)?.choices?.[0]?.message?.content, extraPatterns);
     if (!message) throw new Error('Empty commit message.');
     return { message, usedProxy: mask(res.proxy) };
   } catch (err) {
