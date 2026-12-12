@@ -1,0 +1,105 @@
+{
+  "name": "ai-commit-clean",
+  "displayName": "AI Commit Clean",
+  "description": "Generate clean AI git commit messages with watermark sanitization",
+  "version": "0.0.2",
+  "publisher": "reytal",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "SCM Providers",
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "aiCommitClean",
+          "title": "AI Commit Clean",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "aiCommitClean": [
+        {
+          "type": "webview",
+          "id": "aiCommitClean.view",
+          "name": "AI Commit Clean"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "aiCommitClean.generate",
+        "title": "Generate Clean AI Commit Message",
+        "icon": "$(sparkle)"
+      },
+      {
+        "command": "aiCommitClean.settings",
+        "title": "AI Commit Clean: Open Settings",
+        "icon": "$(gear)"
+      }
+    ],
+    "menus": {
+      "scm/title": [
+        {
+          "command": "aiCommitClean.generate",
+          "when": "scmProvider == git",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "AI Commit Clean",
+      "properties": {
+        "aiCommitClean.baseUrl": {
+          "type": "string",
+          "default": "https://api.sitedew.web.id/v1",
+          "description": "OpenAI-compatible Base URL"
+        },
+        "aiCommitClean.apiKey": {
+          "type": "string",
+          "default": "",
+          "description": "API Key"
+        },
+        "aiCommitClean.model": {
+          "type": "string",
+          "default": "",
+          "description": "Model ID (leave empty to auto-pick from /models endpoint)"
+        },
+        "aiCommitClean.language": {
+          "type": "string",
+          "default": "Indonesian",
+          "description": "Commit message language (e.g. Indonesian, English)"
+        },
+        "aiCommitClean.customPrompt": {
+          "type": "string",
+          "default": "Write a concise 1-line Conventional Commit message (e.g. feat(scope): description) based strictly on the provided git diff.\nRules:\n- Pick exact type (feat/fix/refactor/perf/chore/docs/test) and scope from the changed files.\n- Describe WHAT changed and WHY, never mention unchanged or unrelated files.\n- Output ONLY the commit message: no quotes, no markdown, no explanation.",
+          "description": "System prompt & rules for commit generation"
+        },
+        "aiCommitClean.extraWatermarkPatterns": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "Additional regex patterns (case-insensitive) to strip from output"
+        },
+        "aiCommitClean.proxies": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "Optional HTTP/HTTPS/SOCKS5 proxy URLs to rotate per request"
+        }
+      }
+    }
+  }
+}
