@@ -41,8 +41,8 @@
         "command": "aiCommitClean.generate",
         "title": "Generate Commit Message",
         "icon": {
-          "light": "media/icon.svg",
-          "dark": "media/icon.svg"
+          "light": "media/icon-light.svg",
+          "dark": "media/icon-dark.svg"
         }
       },
       {

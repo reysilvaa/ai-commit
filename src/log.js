@@ -7,9 +7,9 @@ function log(msg) {
   try {
     if (!channel) channel = require('vscode').window.createOutputChannel('Asterisk Commit');
     channel.appendLine(line);
-  } catch {}
+  } catch { }
   for (const fn of listeners) {
-    try { fn(line); } catch {}
+    try { fn(line); } catch { }
   }
 }
 
