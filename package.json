@@ -2,7 +2,7 @@
   "name": "asterisk-commit",
   "displayName": "Asterisk Commit",
   "description": "Generate git commit messages with AI, free of watermarks",
-  "version": "0.0.2",
+  "version": "0.0.3",
   "publisher": "reynaldsilva",
   "author": "Reynald Silva",
   "icon": "media/logo.png",
