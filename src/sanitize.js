@@ -5,8 +5,19 @@ const DEFAULT_EXAMPLES = [
   { from: '- Free AI access by RDHX Bansos · rdhx.tech/bansos · Seen this resold? Report it on Discord: @kazenokuni', to: '', generalize: true },
 ];
 
+const WATERMARK_LINE = /rdhx|kazenokuni|free ai access|seen this resold|bansos/i;
+
+function localClean(text, extra) {
+  let out = text.replace(/<think>[\s\S]*?<\/think>/gi, '');
+  for (const p of extra) {
+    try { out = out.replace(new RegExp(p, 'gi'), ''); } catch {}
+  }
+  return out.split(/\r?\n/).filter((l) => !WATERMARK_LINE.test(l)).join('\n').trim();
+}
+
 async function sanitize(raw, extra = []) {
-  const input = String(raw || '').trim();
+  const patterns = (Array.isArray(extra) ? extra : []).filter(Boolean).map(String);
+  const input = localClean(String(raw || ''), patterns);
   if (!input) return '';
   const extraExamples = (Array.isArray(extra) ? extra : [])
     .filter(Boolean)
@@ -23,7 +34,7 @@ async function sanitize(raw, extra = []) {
     });
     if (res.ok) {
       const data = await res.json();
-      if (typeof data?.output === 'string') return data.output.trim();
+      if (typeof data?.output === 'string') return localClean(data.output, patterns);
     }
   } catch {}
   return input;
