@@ -94,4 +94,4 @@ async function requestCommit(baseUrl, apiKey, model, systemPrompt, changes, extr
   }
 }
 
-module.exports = { httpRequest, fetchModels, requestCommit };
+module.exports = { fetchModels, requestCommit };

@@ -12,22 +12,24 @@ const readMedia = (name) => fs.readFileSync(path.join(__dirname, '..', '..', 'me
 
 const HTML = `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><style>
 *{box-sizing:border-box}
+:root{--brick:#b8402c;--brick-hi:#cf5038;--cream:#f4efe6}
 body{font:12px/1.5 var(--vscode-font-family);color:var(--vscode-foreground);padding:12px;margin:0;display:flex;flex-direction:column;gap:10px}
 .top{display:flex;align-items:center;justify-content:space-between}
-.brand{display:flex;align-items:center;gap:7px;font-weight:600;letter-spacing:.02em}
-.brand svg{width:14px;height:14px;color:var(--vscode-textLink-foreground)}
+.brand{display:flex;align-items:center;gap:8px;font-weight:700;letter-spacing:.03em}
+.brand svg{width:20px;height:20px;padding:4px;border-radius:5px;background:var(--brick);color:var(--cream)}
 .ibtn{background:none;border:none;color:var(--vscode-icon-foreground,var(--vscode-foreground));cursor:pointer;padding:3px 6px;border-radius:4px;font-size:14px;opacity:.7}
 .ibtn:hover{opacity:1;background:var(--vscode-toolbar-hoverBackground)}
 #scope{font-size:11px;color:var(--vscode-descriptionForeground)}
-#scope b{color:var(--vscode-foreground);font-weight:600}
+#scope b{color:var(--brick-hi);font-weight:700}
 select,textarea{width:100%;background:var(--vscode-input-background);color:var(--vscode-input-foreground);border:1px solid var(--vscode-input-border,transparent);border-radius:4px;padding:6px 8px;font:inherit}
 select{background:var(--vscode-dropdown-background);color:var(--vscode-dropdown-foreground)}
 textarea{min-height:84px;resize:vertical;font-family:var(--vscode-editor-font-family,monospace)}
-select:focus,textarea:focus{outline:1px solid var(--vscode-focusBorder);outline-offset:-1px}
+select:focus,textarea:focus{outline:1px solid var(--brick-hi);outline-offset:-1px}
+.chk input{accent-color:var(--brick)}
 .chk{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--vscode-descriptionForeground);cursor:pointer;user-select:none}
 .row{display:flex;gap:6px}
-.btn{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:6px 10px;border:none;border-radius:4px;cursor:pointer;background:var(--vscode-button-background);color:var(--vscode-button-foreground);font:inherit;font-weight:600}
-.btn:hover:not(:disabled){background:var(--vscode-button-hoverBackground)}
+.btn{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:6px 10px;border:none;border-radius:4px;cursor:pointer;background:var(--brick);color:var(--cream);font:inherit;font-weight:600}
+.btn:hover:not(:disabled){background:var(--brick-hi)}
 .btn.sec{flex:0 0 auto;background:var(--vscode-button-secondaryBackground);color:var(--vscode-button-secondaryForeground)}
 .btn:disabled{opacity:.5;cursor:not-allowed}
 .btn svg{width:12px;height:12px}
@@ -35,10 +37,11 @@ select:focus,textarea:focus{outline:1px solid var(--vscode-focusBorder);outline-
 #status.show{display:block}#status.err{color:var(--vscode-errorForeground)}
 details{font-size:11px;color:var(--vscode-descriptionForeground)}
 summary{cursor:pointer;user-select:none}
+summary:hover{color:var(--brick-hi)}
 #logs{margin-top:6px;max-height:120px;overflow-y:auto;white-space:pre-wrap;word-break:break-all;font:11px/1.4 var(--vscode-editor-font-family,monospace)}
 </style></head><body>
 <template id="spin">%%SPIN%%</template>
-<div class="top"><span class="brand">%%ICON%%AI Commit Clean</span><span><button id="refresh" class="ibtn" title="Refresh">&#8635;</button><button id="settings" class="ibtn" title="Settings">&#9881;</button></span></div>
+<div class="top"><span class="brand">%%ICON%%Asterisk Commit</span><span><button id="refresh" class="ibtn" title="Refresh">&#8635;</button><button id="settings" class="ibtn" title="Settings">&#9881;</button></span></div>
 <div id="scope">Checking git...</div>
 <select id="model"></select>
 <textarea id="msg" placeholder="Generated message appears here"></textarea>

@@ -18,7 +18,7 @@ function activate(context) {
             const { repo, message } = await generateCommitMessage();
             repo.inputBox.value = message;
           } catch (err) {
-            vscode.window.showErrorMessage(`AI Commit Clean: ${err.message}`);
+            vscode.window.showErrorMessage(`Asterisk Commit: ${err.message}`);
           }
         },
       );

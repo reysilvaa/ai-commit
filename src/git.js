@@ -106,4 +106,4 @@ async function getChanges(cwd) {
   ].filter(Boolean).join('\n\n');
 }
 
-module.exports = { getTargetRepo, getScopeInfo, getChanges, formatBudgetedDiff };
+module.exports = { getTargetRepo, getScopeInfo, getChanges };

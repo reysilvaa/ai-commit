@@ -3,3 +3,5 @@
 build/**
 .gitignore
 *.vsix
+media/logo.svg
+.github/**

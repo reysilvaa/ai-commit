@@ -5,7 +5,7 @@ function log(msg) {
   const time = new Date().toTimeString().slice(0, 8);
   const line = `[${time}] ${msg}`;
   try {
-    if (!channel) channel = require('vscode').window.createOutputChannel('AI Commit Clean');
+    if (!channel) channel = require('vscode').window.createOutputChannel('Asterisk Commit');
     channel.appendLine(line);
   } catch {}
   for (const fn of listeners) {

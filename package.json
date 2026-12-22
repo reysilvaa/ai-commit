@@ -1,9 +1,10 @@
 {
-  "name": "ai-commit-clean",
-  "displayName": "AI Commit Clean",
-  "description": "Generate clean AI git commit messages with watermark sanitization",
+  "name": "asterisk-commit",
+  "displayName": "Asterisk Commit",
+  "description": "Generate git commit messages with AI, free of watermarks",
   "version": "0.0.2",
-  "publisher": "reytal",
+  "publisher": "reynaldsilva",
+  "author": "Reynald Silva",
   "icon": "media/logo.png",
   "engines": {
     "vscode": "^1.80.0"
@@ -21,7 +22,7 @@
       "activitybar": [
         {
           "id": "aiCommitClean",
-          "title": "AI Commit Clean",
+          "title": "Asterisk Commit",
           "icon": "media/icon.svg"
         }
       ]
@@ -31,14 +32,14 @@
         {
           "type": "webview",
           "id": "aiCommitClean.view",
-          "name": "AI Commit Clean"
+          "name": "Asterisk Commit"
         }
       ]
     },
     "commands": [
       {
         "command": "aiCommitClean.generate",
-        "title": "Generate Clean AI Commit Message",
+        "title": "Generate Commit Message",
         "icon": {
           "light": "media/icon.svg",
           "dark": "media/icon.svg"
@@ -46,7 +47,7 @@
       },
       {
         "command": "aiCommitClean.settings",
-        "title": "AI Commit Clean: Open Settings",
+        "title": "Asterisk Commit: Open Settings",
         "icon": "$(gear)"
       }
     ],
@@ -60,7 +61,7 @@
       ]
     },
     "configuration": {
-      "title": "AI Commit Clean",
+      "title": "Asterisk Commit",
       "properties": {
         "aiCommitClean.baseUrl": {
           "type": "string",

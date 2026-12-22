@@ -6,7 +6,7 @@ let panel;
 
 function openSettingsPanel() {
   if (panel) return panel.reveal();
-  panel = vscode.window.createWebviewPanel('aiCommitCleanSettings', 'AI Commit Clean Settings', vscode.ViewColumn.One, { enableScripts: true });
+  panel = vscode.window.createWebviewPanel('aiCommitCleanSettings', 'Asterisk Commit Settings', vscode.ViewColumn.One, { enableScripts: true });
   panel.onDidDispose(() => { panel = undefined; });
 
   panel.webview.onDidReceiveMessage(async (msg) => {
@@ -36,10 +36,12 @@ label{display:block;margin:12px 0 4px;font-size:12px;font-weight:600}
 input,textarea{width:100%;box-sizing:border-box;padding:6px 8px;background:var(--vscode-input-background);color:var(--vscode-input-foreground);border:1px solid var(--vscode-input-border,transparent);font:inherit}
 textarea{min-height:72px;resize:vertical;font-family:monospace}
 .row{display:flex;align-items:center;gap:10px;margin-top:16px}
-button{padding:6px 14px;background:var(--vscode-button-background);color:var(--vscode-button-foreground);border:none;cursor:pointer}
+h2{margin:0 0 4px;font-size:16px;border-left:4px solid #b8402c;padding-left:10px}
+input:focus,textarea:focus{outline:1px solid #cf5038;outline-offset:-1px}
+button{padding:6px 14px;background:#b8402c;color:#f4efe6;border:none;border-radius:3px;font-weight:600;cursor:pointer}button:hover{background:#cf5038}
 #reset{float:right;padding:2px 8px;font-size:11px}#status{font-size:12px;color:var(--vscode-testing-iconPassed,#4caf50)}
 </style></head><body>
-<h2>AI Commit Clean Settings</h2>
+<h2>Asterisk Commit Settings</h2>
 <label>Base URL</label><input id="baseUrl"/>
 <label>API Key</label><input id="apiKey" type="password"/>
 <label>Model (kosong = auto-pick)</label><input id="model"/>
@@ -55,7 +57,7 @@ let defPrompt='';
 window.addEventListener('message',({data})=>{
   if(data.type==='init'){defPrompt=data.defaultPrompt||'';fields.forEach(f=>$(f).value=data.cfg[f]??'');}
   if(data.type==='proxies')$('proxies').value=data.value??'';
-  if(data.type==='saved'){$('status').textContent='Saved ✓';setTimeout(()=>$('status').textContent='',2000);}
+  if(data.type==='saved'){$('status').textContent='Saved âœ“';setTimeout(()=>$('status').textContent='',2000);}
 });
 $('reset').onclick=()=>{if(defPrompt)$('customPrompt').value=defPrompt;};
 $('save').onclick=()=>vscode.postMessage({type:'save',cfg:Object.fromEntries(fields.map(f=>[f,$(f).value]))});

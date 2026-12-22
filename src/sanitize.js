@@ -29,4 +29,4 @@ async function sanitize(raw, extra = []) {
   return input;
 }
 
-module.exports = { SANITIZER_URL, DEFAULT_EXAMPLES, sanitize };
+module.exports = { sanitize };
