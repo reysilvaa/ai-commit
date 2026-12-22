@@ -10,7 +10,7 @@ const WATERMARK_LINE = /rdhx|kazenokuni|free ai access|seen this resold|bansos/i
 function localClean(text, extra) {
   let out = text.replace(/<think>[\s\S]*?<\/think>/gi, '');
   for (const p of extra) {
-    try { out = out.replace(new RegExp(p, 'gi'), ''); } catch {}
+    try { out = out.replace(new RegExp(p, 'gi'), ''); } catch { }
   }
   return out.split(/\r?\n/).filter((l) => !WATERMARK_LINE.test(l)).join('\n').trim();
 }
@@ -36,7 +36,7 @@ async function sanitize(raw, extra = []) {
       const data = await res.json();
       if (typeof data?.output === 'string') return localClean(data.output, patterns);
     }
-  } catch {}
+  } catch { }
   return input;
 }
 
