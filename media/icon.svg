@@ -1,3 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor">
-  <path d="M8 1l1.6 4.4L14 7l-4.4 1.6L8 13l-1.6-4.4L2 7l4.4-1.6L8 1zm4.5 9.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7.7-1.8z"/>
+  <rect x="7" y="1.5" width="2" height="13" rx=".6"/>
+  <rect x="7" y="1.5" width="2" height="13" rx=".6" transform="rotate(60 8 8)"/>
+  <rect x="7" y="1.5" width="2" height="13" rx=".6" transform="rotate(120 8 8)"/>
 </svg>

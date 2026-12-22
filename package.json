@@ -4,6 +4,7 @@
   "description": "Generate clean AI git commit messages with watermark sanitization",
   "version": "0.0.2",
   "publisher": "reytal",
+  "icon": "media/logo.png",
   "engines": {
     "vscode": "^1.80.0"
   },
@@ -38,7 +39,10 @@
       {
         "command": "aiCommitClean.generate",
         "title": "Generate Clean AI Commit Message",
-        "icon": "$(sparkle)"
+        "icon": {
+          "light": "media/icon.svg",
+          "dark": "media/icon.svg"
+        }
       },
       {
         "command": "aiCommitClean.settings",
